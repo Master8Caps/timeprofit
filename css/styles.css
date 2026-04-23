@@ -21,6 +21,7 @@ body {
   color: var(--text-muted);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 /* Element Resets */
@@ -391,7 +392,14 @@ h3 {
   padding: 160px 48px 100px;
   max-width: var(--max-width);
   margin: 0 auto;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -200px -50vw;
+  z-index: -1;
 }
 
 .hero__badge {
