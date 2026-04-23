@@ -204,30 +204,69 @@
 
     // Build recommendations
     const recommendationsContainer = document.getElementById('recommendations');
-    let recommendationsHTML = '';
+    const emailGate = document.getElementById('email-gate');
+    const recs = [];
 
     if (answers.q1 >= 10) {
-      recommendationsHTML += `<div class="quiz__rec glass-card"><strong>Automate your admin</strong>You're spending 5+ hours per week on admin. AI can handle scheduling, email drafts, data entry, and more—freeing up your time for higher-value work.</div>`;
+      recs.push(`<div class="quiz__rec glass-card"><strong>Automate your admin</strong>You're spending 5+ hours per week on admin. AI can handle scheduling, email drafts, data entry, and more—freeing up your time for higher-value work.</div>`);
     }
 
     if (answers.q2 <= 5) {
-      recommendationsHTML += `<div class="quiz__rec glass-card"><strong>Streamline your marketing</strong>Marketing content doesn't have to take hours. AI can help you generate social posts, email campaigns, and blog drafts in minutes instead of hours.</div>`;
+      recs.push(`<div class="quiz__rec glass-card"><strong>Streamline your marketing</strong>Marketing content doesn't have to take hours. AI can help you generate social posts, email campaigns, and blog drafts in minutes instead of hours.</div>`);
     }
 
     if (answers.q3 <= 5) {
-      recommendationsHTML += `<div class="quiz__rec glass-card"><strong>Start with quick wins</strong>You haven't tried AI much yet—that's okay! We'll start you with simple, high-impact tools that take minutes to learn and save hours every week.</div>`;
+      recs.push(`<div class="quiz__rec glass-card"><strong>Start with quick wins</strong>You haven't tried AI much yet—that's okay! We'll start you with simple, high-impact tools that take minutes to learn and save hours every week.</div>`);
     }
 
     if (answers.q5 >= 15) {
-      recommendationsHTML += `<div class="quiz__rec glass-card"><strong>Target your biggest drain</strong>Your biggest time drain can be automated. Let's build a custom workflow that tackles the task stealing your time and energy.</div>`;
+      recs.push(`<div class="quiz__rec glass-card"><strong>Target your biggest drain</strong>Your biggest time drain can be automated. Let's build a custom workflow that tackles the task stealing your time and energy.</div>`);
     }
 
-    // Fallback if no recommendations
-    if (recommendationsHTML === '') {
-      recommendationsHTML = `<div class="quiz__rec glass-card"><strong>Get a personalised plan</strong>Book a free call and we'll create a custom AI roadmap tailored to your business, your workflow, and your goals.</div>`;
+    if (answers.q6 <= 5) {
+      recs.push(`<div class="quiz__rec glass-card"><strong>Guided setup support</strong>You prefer someone to show you the ropes — and that's exactly what we do. We'll walk you through each tool step by step so you feel confident from day one.</div>`);
     }
 
-    recommendationsContainer.innerHTML = recommendationsHTML;
+    // Fallback — always ensure at least 2 recommendations
+    if (recs.length < 2) {
+      recs.push(`<div class="quiz__rec glass-card"><strong>Get a personalised plan</strong>Book a free call and we'll create a custom AI roadmap tailored to your business, your workflow, and your goals.</div>`);
+    }
+    if (recs.length < 2) {
+      recs.push(`<div class="quiz__rec glass-card"><strong>Discover hidden time sinks</strong>Most business owners underestimate how much time repetitive tasks cost them. We'll map your workflows and find the quick wins hiding in plain sight.</div>`);
+    }
+
+    // Show first recommendation free, lock the rest behind email
+    const freeHTML = recs[0];
+    const lockedRecs = recs.slice(1);
+
+    let lockedHTML = '';
+    lockedRecs.forEach(function(rec) {
+      lockedHTML += `<div class="quiz__rec-locked">${rec}<div class="quiz__rec-blur"></div></div>`;
+    });
+
+    recommendationsContainer.innerHTML = freeHTML + lockedHTML;
+
+    // Show email gate if there are locked recommendations
+    if (lockedRecs.length > 0) {
+      emailGate.style.display = 'block';
+    }
+
+    // Handle email form submission
+    const emailForm = document.getElementById('email-form');
+    emailForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = document.getElementById('email-input').value;
+      if (!email) return;
+
+      // Unlock all recommendations
+      var locked = recommendationsContainer.querySelectorAll('.quiz__rec-locked');
+      locked.forEach(function(el) {
+        el.classList.add('quiz__rec-unlocked');
+      });
+
+      // Hide the email gate
+      emailGate.style.display = 'none';
+    });
   }
 
 })();

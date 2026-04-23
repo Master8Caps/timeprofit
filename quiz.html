@@ -13,7 +13,7 @@
 <body>
   <!-- Navigation -->
   <nav class="nav">
-    <div class="nav__logo">time<span>profit</span></div>
+    <a href="index.html" class="nav__logo">time<span>profit</span></a>
 
     <div class="nav__links">
       <a href="index.html#how-it-works" class="nav__link">How It Works</a>
@@ -149,7 +149,22 @@
           <h2 id="results-title">Calculating...</h2>
           <p class="quiz__results-desc" id="results-desc"></p>
           <div class="quiz__recommendations" id="recommendations"></div>
-          <a href="index.html#book" class="btn-primary">Book Your Free Call to Discuss Your Results &rarr;</a>
+
+          <!-- Email gate for locked recommendations -->
+          <div class="quiz__email-gate" id="email-gate" style="display:none;">
+            <div class="glass-card" style="padding:32px 28px; margin-top:24px; text-align:center;">
+              <h3 style="margin-bottom:8px; font-size:18px;">Unlock your full results</h3>
+              <p style="color:var(--text-muted); font-size:14px; margin-bottom:20px;">Enter your email to see all your personalised recommendations.</p>
+              <form id="email-form" style="display:flex; gap:12px; max-width:420px; margin:0 auto;">
+                <input type="email" id="email-input" placeholder="your@email.com" required
+                  style="flex:1; padding:14px 18px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px; font-family:var(--font-body); outline:none; transition:border-color 0.3s;"
+                  onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'" />
+                <button type="submit" class="btn-primary" style="padding:14px 24px; white-space:nowrap;">Unlock &rarr;</button>
+              </form>
+            </div>
+          </div>
+
+          <a href="index.html#book" class="btn-primary" style="margin-top:32px;">Book Your Free Call to Discuss Your Results &rarr;</a>
         </div>
       </div>
     </div>
