@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Take the free AI Readiness Quiz and find out how much time your business could save with AI.">
+  <title>AI Readiness Quiz &mdash; TimeProfit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav__logo">time<span>profit</span></div>
+
+    <div class="nav__links">
+      <a href="index.html#how-it-works" class="nav__link">How It Works</a>
+      <a href="quiz.html" class="nav__link">Quiz</a>
+      <a href="index.html#who-its-for" class="nav__link">Who It's For</a>
+      <a href="index.html#faq" class="nav__link">FAQ</a>
+      <a href="index.html#book" class="nav__cta">Book Free Call</a>
+    </div>
+
+    <div class="nav__hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <div class="nav__overlay"></div>
+  <div class="nav__drawer">
+    <a href="index.html#how-it-works" class="nav__link">How It Works</a>
+    <a href="quiz.html" class="nav__link">Quiz</a>
+    <a href="index.html#who-its-for" class="nav__link">Who It's For</a>
+    <a href="index.html#faq" class="nav__link">FAQ</a>
+    <a href="index.html#book" class="nav__cta">Book Free Call</a>
+  </div>
+
+  <!-- Quiz Container -->
+  <main class="quiz" id="quiz">
+    <div class="quiz__container">
+      <div class="quiz__progress">
+        <div class="quiz__progress-bar" id="progress-bar"></div>
+      </div>
+
+      <!-- Intro Screen -->
+      <div class="quiz__screen quiz__screen--active" data-screen="intro">
+        <h1>How AI-Ready Is Your Business?</h1>
+        <p class="quiz__intro-sub">Answer 7 quick questions and get a personalised score with actionable recommendations. Takes about 2 minutes.</p>
+        <button class="btn-primary quiz__start" id="quiz-start">Start the Quiz &rarr;</button>
+      </div>
+
+      <!-- Question 1 -->
+      <div class="quiz__screen" data-screen="q1">
+        <p class="quiz__step-label">Question 1 of 7</p>
+        <h2>How many hours per week do you spend on admin tasks?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="0">Less than 2 hours</button>
+          <button class="quiz__option glass-card" data-value="5">2&ndash;5 hours</button>
+          <button class="quiz__option glass-card" data-value="10">5&ndash;10 hours</button>
+          <button class="quiz__option glass-card" data-value="15">10+ hours</button>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="quiz__screen" data-screen="q2">
+        <p class="quiz__step-label">Question 2 of 7</p>
+        <h2>How do you currently handle marketing content?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="0">I outsource everything</button>
+          <button class="quiz__option glass-card" data-value="5">I do it manually myself</button>
+          <button class="quiz__option glass-card" data-value="10">I use some templates</button>
+          <button class="quiz__option glass-card" data-value="15">I use AI tools already</button>
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="quiz__screen" data-screen="q3">
+        <p class="quiz__step-label">Question 3 of 7</p>
+        <h2>Do you use any AI tools right now?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="0">No, never tried</button>
+          <button class="quiz__option glass-card" data-value="5">I've dabbled a bit</button>
+          <button class="quiz__option glass-card" data-value="15">Yes, regularly</button>
+        </div>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="quiz__screen" data-screen="q4">
+        <p class="quiz__step-label">Question 4 of 7</p>
+        <h2>How many employees do you have?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="5">Just me</button>
+          <button class="quiz__option glass-card" data-value="10">2&ndash;10</button>
+          <button class="quiz__option glass-card" data-value="15">11&ndash;50</button>
+          <button class="quiz__option glass-card" data-value="10">50+</button>
+        </div>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="quiz__screen" data-screen="q5">
+        <p class="quiz__step-label">Question 5 of 7</p>
+        <h2>What's your biggest time drain?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="15">Admin &amp; paperwork</button>
+          <button class="quiz__option glass-card" data-value="15">Marketing &amp; content</button>
+          <button class="quiz__option glass-card" data-value="10">Client communication</button>
+          <button class="quiz__option glass-card" data-value="10">Reporting &amp; data</button>
+          <button class="quiz__option glass-card" data-value="5">Other</button>
+        </div>
+      </div>
+
+      <!-- Question 6 -->
+      <div class="quiz__screen" data-screen="q6">
+        <p class="quiz__step-label">Question 6 of 7</p>
+        <h2>How comfortable are you trying new software?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="0">Not comfortable at all</button>
+          <button class="quiz__option glass-card" data-value="5">I'll try if someone shows me</button>
+          <button class="quiz__option glass-card" data-value="10">Fairly comfortable</button>
+          <button class="quiz__option glass-card" data-value="15">I love trying new tools</button>
+        </div>
+      </div>
+
+      <!-- Question 7 -->
+      <div class="quiz__screen" data-screen="q7">
+        <p class="quiz__step-label">Question 7 of 7</p>
+        <h2>Would you invest 30&ndash;60 minutes to save 10+ hours per week?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="15">Absolutely</button>
+          <button class="quiz__option glass-card" data-value="10">Probably, if it's straightforward</button>
+          <button class="quiz__option glass-card" data-value="0">Not sure</button>
+        </div>
+      </div>
+
+      <!-- Results Screen -->
+      <div class="quiz__screen" data-screen="results">
+        <div class="quiz__results">
+          <div class="quiz__score-ring" id="score-ring">
+            <svg viewBox="0 0 120 120" width="160" height="160">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="8"></circle>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)" id="score-circle"></circle>
+            </svg>
+            <div class="quiz__score-value" id="score-value">0</div>
+          </div>
+          <h2 id="results-title">Calculating...</h2>
+          <p class="quiz__results-desc" id="results-desc"></p>
+          <div class="quiz__recommendations" id="recommendations"></div>
+          <a href="index.html#book" class="btn-primary">Book Your Free Call to Discuss Your Results &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4 class="footer__heading">Navigation</h4>
+        <a href="index.html#how-it-works" class="footer__link">How It Works</a>
+        <a href="quiz.html" class="footer__link">AI Readiness Quiz</a>
+        <a href="index.html#who-its-for" class="footer__link">Who It's For</a>
+        <a href="index.html#faq" class="footer__link">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Contact</h4>
+        <a href="mailto:hello@timeprofit.co.uk" class="footer__link">hello@timeprofit.co.uk</a>
+        <a href="index.html#book" class="footer__link">Book a Free Call</a>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Legal</h4>
+        <a href="#" class="footer__link">Privacy Policy</a>
+        <a href="#" class="footer__link">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer__bar">
+      &copy; 2026 TimeProfit. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/quiz.js"></script>
+</body>
+</html>
