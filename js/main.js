@@ -139,10 +139,10 @@
       if (!email) return;
 
       // Send email to Make webhook
-      fetch('https://hook.eu2.make.com/98o7pnnz5xm8nicmj5waacka1l8q2zhy', {
+      fetch('https://hook.eu2.make.com/qu5pvyq21labw52xfvj9tq5k5pnh5kjt', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, source: 'cta' })
+        body: JSON.stringify({ email: email })
       });
 
       // Remember so returning visitors skip the gate
