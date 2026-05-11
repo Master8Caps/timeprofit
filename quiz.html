@@ -3,11 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Take the free AI Readiness Quiz and find out how much time your business could save with AI.">
+  <meta name="description" content="Take the free AI Readiness Quiz and get a personalised action plan with specific tool recommendations and quick wins you can implement today.">
   <title>AI Readiness Quiz &mdash; TimeProfit</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://timeprofit.co.uk/quiz.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://timeprofit.co.uk/quiz.html">
+  <meta property="og:title" content="AI Readiness Quiz — TimeProfit">
+  <meta property="og:description" content="Take the free AI Readiness Quiz and get a personalised action plan with specific tool recommendations and quick wins you can implement today.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="TimeProfit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Readiness Quiz — TimeProfit">
+  <meta name="twitter:description" content="Take the free AI Readiness Quiz and get a personalised action plan with specific tool recommendations and quick wins.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,23 +29,23 @@
     <div class="nav__links">
       <a href="index.html#how-it-works" class="nav__link">How It Works</a>
       <a href="quiz.html" class="nav__link">Quiz</a>
-      <a href="index.html#who-its-for" class="nav__link">Who It's For</a>
+      <a href="blog.html" class="nav__link">Blog</a>
       <a href="index.html#faq" class="nav__link">FAQ</a>
       <a href="index.html#book" class="nav__cta">Book Free Call</a>
     </div>
 
-    <div class="nav__hamburger">
+    <div class="nav__hamburger" id="hamburger">
       <span></span>
       <span></span>
       <span></span>
     </div>
   </nav>
 
-  <div class="nav__overlay"></div>
-  <div class="nav__drawer">
+  <div class="nav__overlay" id="nav-overlay"></div>
+  <div class="nav__drawer" id="nav-drawer">
     <a href="index.html#how-it-works" class="nav__link">How It Works</a>
     <a href="quiz.html" class="nav__link">Quiz</a>
-    <a href="index.html#who-its-for" class="nav__link">Who It's For</a>
+    <a href="blog.html" class="nav__link">Blog</a>
     <a href="index.html#faq" class="nav__link">FAQ</a>
     <a href="index.html#book" class="nav__cta">Book Free Call</a>
   </div>
@@ -49,90 +60,118 @@
       <!-- Intro Screen -->
       <div class="quiz__screen quiz__screen--active" data-screen="intro">
         <h1>How AI-Ready Is Your Business?</h1>
-        <p class="quiz__intro-sub">Answer 7 quick questions and get a personalised score with actionable recommendations. Takes about 2 minutes.</p>
+        <p class="quiz__intro-sub">Answer 9 quick questions and get a personalised action plan with specific tool recommendations and quick wins you can implement today. Takes about 2 minutes.</p>
         <button class="btn-primary quiz__start" id="quiz-start">Start the Quiz &rarr;</button>
       </div>
 
-      <!-- Question 1 -->
+      <!-- Q1: Industry -->
       <div class="quiz__screen" data-screen="q1">
-        <p class="quiz__step-label">Question 1 of 7</p>
+        <p class="quiz__step-label">Question 1 of 9</p>
+        <h2>What industry are you in?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="0" data-key="agency">Agency / Marketing</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="trades">Trades / Construction</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="coaching">Coaching / Consulting</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="accounting">Accounting / Finance</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="property">Property</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="healthcare">Healthcare / Clinic</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="ecommerce">E-commerce / Retail</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="other">Other</button>
+        </div>
+      </div>
+
+      <!-- Q2: Admin Hours -->
+      <div class="quiz__screen" data-screen="q2">
+        <p class="quiz__step-label">Question 2 of 9</p>
         <h2>How many hours per week do you spend on admin tasks?</h2>
         <div class="quiz__options">
-          <button class="quiz__option glass-card" data-value="0">Less than 2 hours</button>
-          <button class="quiz__option glass-card" data-value="5">2&ndash;5 hours</button>
-          <button class="quiz__option glass-card" data-value="10">5&ndash;10 hours</button>
-          <button class="quiz__option glass-card" data-value="15">10+ hours</button>
+          <button class="quiz__option glass-card" data-value="15" data-key="under2">Less than 2 hours</button>
+          <button class="quiz__option glass-card" data-value="10" data-key="2to5">2&ndash;5 hours</button>
+          <button class="quiz__option glass-card" data-value="5" data-key="5to10">5&ndash;10 hours</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="10plus">10+ hours</button>
         </div>
       </div>
 
-      <!-- Question 2 -->
-      <div class="quiz__screen" data-screen="q2">
-        <p class="quiz__step-label">Question 2 of 7</p>
-        <h2>How do you currently handle marketing content?</h2>
-        <div class="quiz__options">
-          <button class="quiz__option glass-card" data-value="0">I outsource everything</button>
-          <button class="quiz__option glass-card" data-value="5">I do it manually myself</button>
-          <button class="quiz__option glass-card" data-value="10">I use some templates</button>
-          <button class="quiz__option glass-card" data-value="15">I use AI tools already</button>
-        </div>
-      </div>
-
-      <!-- Question 3 -->
+      <!-- Q3: Client Communication -->
       <div class="quiz__screen" data-screen="q3">
-        <p class="quiz__step-label">Question 3 of 7</p>
-        <h2>Do you use any AI tools right now?</h2>
+        <p class="quiz__step-label">Question 3 of 9</p>
+        <h2>How do you handle client communication?</h2>
         <div class="quiz__options">
-          <button class="quiz__option glass-card" data-value="0">No, never tried</button>
-          <button class="quiz__option glass-card" data-value="5">I've dabbled a bit</button>
-          <button class="quiz__option glass-card" data-value="15">Yes, regularly</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="manual">Manual email, one by one</button>
+          <button class="quiz__option glass-card" data-value="5" data-key="templates">Some templates but mostly manual</button>
+          <button class="quiz__option glass-card" data-value="10" data-key="crm">CRM but manual follow-ups</button>
+          <button class="quiz__option glass-card" data-value="15" data-key="automated">Fully automated sequences</button>
         </div>
       </div>
 
-      <!-- Question 4 -->
+      <!-- Q4: Marketing Content -->
       <div class="quiz__screen" data-screen="q4">
-        <p class="quiz__step-label">Question 4 of 7</p>
-        <h2>How many employees do you have?</h2>
+        <p class="quiz__step-label">Question 4 of 9</p>
+        <h2>How do you create marketing content?</h2>
         <div class="quiz__options">
-          <button class="quiz__option glass-card" data-value="5">Just me</button>
-          <button class="quiz__option glass-card" data-value="10">2&ndash;10</button>
-          <button class="quiz__option glass-card" data-value="15">11&ndash;50</button>
-          <button class="quiz__option glass-card" data-value="10">50+</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="none">Don't really do any</button>
+          <button class="quiz__option glass-card" data-value="5" data-key="outsource">Outsource it all</button>
+          <button class="quiz__option glass-card" data-value="5" data-key="manual">Manually do it myself</button>
+          <button class="quiz__option glass-card" data-value="15" data-key="ai">Already use some AI tools</button>
         </div>
       </div>
 
-      <!-- Question 5 -->
+      <!-- Q5: Invoicing & Quoting -->
       <div class="quiz__screen" data-screen="q5">
-        <p class="quiz__step-label">Question 5 of 7</p>
-        <h2>What's your biggest time drain?</h2>
+        <p class="quiz__step-label">Question 5 of 9</p>
+        <h2>How do you handle invoicing &amp; quoting?</h2>
         <div class="quiz__options">
-          <button class="quiz__option glass-card" data-value="15">Admin &amp; paperwork</button>
-          <button class="quiz__option glass-card" data-value="15">Marketing &amp; content</button>
-          <button class="quiz__option glass-card" data-value="10">Client communication</button>
-          <button class="quiz__option glass-card" data-value="10">Reporting &amp; data</button>
-          <button class="quiz__option glass-card" data-value="5">Other</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="paper">Paper or fully manual</button>
+          <button class="quiz__option glass-card" data-value="5" data-key="spreadsheets">Spreadsheets</button>
+          <button class="quiz__option glass-card" data-value="10" data-key="software">Software but manual data entry</button>
+          <button class="quiz__option glass-card" data-value="15" data-key="automated">Fully automated</button>
         </div>
       </div>
 
-      <!-- Question 6 -->
+      <!-- Q6: Biggest Frustration -->
       <div class="quiz__screen" data-screen="q6">
-        <p class="quiz__step-label">Question 6 of 7</p>
-        <h2>How comfortable are you trying new software?</h2>
+        <p class="quiz__step-label">Question 6 of 9</p>
+        <h2>What's your biggest frustration?</h2>
         <div class="quiz__options">
-          <button class="quiz__option glass-card" data-value="0">Not comfortable at all</button>
-          <button class="quiz__option glass-card" data-value="5">I'll try if someone shows me</button>
-          <button class="quiz__option glass-card" data-value="10">Fairly comfortable</button>
-          <button class="quiz__option glass-card" data-value="15">I love trying new tools</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="repetition">Repeating the same tasks daily</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="leads">Losing track of leads / follow-ups</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="content">Content creation takes forever</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="data">Data scattered across tools</button>
         </div>
       </div>
 
-      <!-- Question 7 -->
+      <!-- Q7: AI Experience -->
       <div class="quiz__screen" data-screen="q7">
-        <p class="quiz__step-label">Question 7 of 7</p>
+        <p class="quiz__step-label">Question 7 of 9</p>
+        <h2>Have you tried AI tools before?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="0" data-key="never">Never</button>
+          <button class="quiz__option glass-card" data-value="5" data-key="dabbled">Dabbled with ChatGPT</button>
+          <button class="quiz__option glass-card" data-value="10" data-key="regular">Use a few regularly</button>
+          <button class="quiz__option glass-card" data-value="15" data-key="core">AI is core to my operations</button>
+        </div>
+      </div>
+
+      <!-- Q8: Team Size -->
+      <div class="quiz__screen" data-screen="q8">
+        <p class="quiz__step-label">Question 8 of 9</p>
+        <h2>How many people in your team?</h2>
+        <div class="quiz__options">
+          <button class="quiz__option glass-card" data-value="0" data-key="solo">Just me</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="small">2&ndash;5</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="medium">6&ndash;20</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="large">21&ndash;50</button>
+        </div>
+      </div>
+
+      <!-- Q9: Investment Willingness -->
+      <div class="quiz__screen" data-screen="q9">
+        <p class="quiz__step-label">Question 9 of 9</p>
         <h2>Would you invest 30&ndash;60 minutes to save 10+ hours per week?</h2>
         <div class="quiz__options">
-          <button class="quiz__option glass-card" data-value="15">Absolutely</button>
-          <button class="quiz__option glass-card" data-value="10">Probably, if it's straightforward</button>
-          <button class="quiz__option glass-card" data-value="0">Not sure</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="yes">Absolutely</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="maybe">If it's straightforward</button>
+          <button class="quiz__option glass-card" data-value="0" data-key="unsure">Not sure</button>
         </div>
       </div>
 
@@ -146,6 +185,16 @@
             </svg>
             <div class="quiz__score-value" id="score-value">0</div>
           </div>
+          <div class="quiz__hours-saved">
+            <div class="quiz__hours-saved-glow"></div>
+            <div class="quiz__hours-saved-edge"></div>
+            <span class="quiz__hours-saved-pretitle">You could save</span>
+            <div class="quiz__hours-saved-stat">
+              <span class="quiz__hours-saved-number" id="hours-saved-value">~0</span>
+              <span class="quiz__hours-saved-unit">hrs<span>/week</span></span>
+            </div>
+            <p class="quiz__hours-saved-equiv" id="hours-saved-equiv">Based on your answers</p>
+          </div>
           <h2 id="results-title">Calculating...</h2>
           <p class="quiz__results-desc" id="results-desc"></p>
           <div class="quiz__recommendations" id="recommendations"></div>
@@ -153,8 +202,8 @@
           <!-- Email gate for locked recommendations -->
           <div class="quiz__email-gate" id="email-gate" style="display:none;">
             <div class="glass-card" style="padding:32px 28px; margin-top:24px; text-align:center;">
-              <h3 style="margin-bottom:8px; font-size:18px;">Unlock your full results</h3>
-              <p style="color:var(--text-muted); font-size:14px; margin-bottom:20px;">Enter your email to see all your personalised recommendations.</p>
+              <h3 style="margin-bottom:8px; font-size:18px;">Unlock your full action plan</h3>
+              <p style="color:var(--text-muted); font-size:14px; margin-bottom:20px;">Enter your email to see all your personalised recommendations with specific tools and quick wins.</p>
               <form id="email-form" style="display:flex; gap:12px; max-width:420px; margin:0 auto;">
                 <input type="email" id="email-input" placeholder="your@email.com" required
                   style="flex:1; padding:14px 18px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px; font-family:var(--font-body); outline:none; transition:border-color 0.3s;"
@@ -164,7 +213,7 @@
             </div>
           </div>
 
-          <a href="index.html#book" class="btn-primary" style="margin-top:32px;">Book Your Free Call to Discuss Your Results &rarr;</a>
+          <a href="index.html#book" class="btn-primary" style="margin-top:32px;">Book Your Free Call to Discuss Results &rarr;</a>
         </div>
       </div>
     </div>
@@ -174,21 +223,21 @@
   <footer class="footer">
     <div class="footer__grid">
       <div class="footer__col">
-        <h4 class="footer__heading">Navigation</h4>
-        <a href="index.html#how-it-works" class="footer__link">How It Works</a>
-        <a href="quiz.html" class="footer__link">AI Readiness Quiz</a>
-        <a href="index.html#who-its-for" class="footer__link">Who It's For</a>
-        <a href="index.html#faq" class="footer__link">FAQ</a>
+        <h4 class="footer__heading">Navigate</h4>
+        <a href="index.html" class="footer__link">Home</a>
+        <a href="how-it-works.html" class="footer__link">How It Works</a>
+        <a href="quiz.html" class="footer__link">AI Quiz</a>
+        <a href="blog.html" class="footer__link">Blog</a>
       </div>
       <div class="footer__col">
         <h4 class="footer__heading">Contact</h4>
         <a href="mailto:hello@timeprofit.co.uk" class="footer__link">hello@timeprofit.co.uk</a>
-        <a href="index.html#book" class="footer__link">Book a Free Call</a>
+        <a href="index.html#book" class="footer__link">Book a call</a>
       </div>
       <div class="footer__col">
         <h4 class="footer__heading">Legal</h4>
-        <a href="#" class="footer__link">Privacy Policy</a>
-        <a href="#" class="footer__link">Terms of Service</a>
+        <a href="privacy.html" class="footer__link">Privacy Policy</a>
+        <a href="terms.html" class="footer__link">Terms &amp; Conditions</a>
       </div>
     </div>
     <div class="footer__bar">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://timeprofit.co.uk/sitemap.xml

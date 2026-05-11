@@ -4,7 +4,7 @@
   // ============================================================================
   // 1. Nav Scroll Effect
   // ============================================================================
-  const nav = document.getElementById('nav');
+  var nav = document.getElementById('nav');
 
   function handleNavScroll() {
     if (window.scrollY > 50) {
@@ -15,36 +15,30 @@
   }
 
   window.addEventListener('scroll', handleNavScroll, { passive: true });
-  handleNavScroll(); // Call once on load
+  handleNavScroll();
 
   // ============================================================================
   // 2. Mobile Menu
   // ============================================================================
-  const hamburger = document.getElementById('hamburger');
-  const navDrawer = document.getElementById('nav-drawer');
-  const navOverlay = document.getElementById('nav-overlay');
+  var hamburger = document.getElementById('hamburger');
+  var navDrawer = document.getElementById('nav-drawer');
+  var navOverlay = document.getElementById('nav-overlay');
 
   function openMobileMenu() {
     hamburger.classList.add('active');
     navDrawer.classList.add('open');
-    navOverlay.style.display = 'block';
-    requestAnimationFrame(() => {
-      navOverlay.classList.add('visible');
-    });
+    navOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
 
   function closeMobileMenu() {
     hamburger.classList.remove('active');
     navDrawer.classList.remove('open');
-    navOverlay.classList.remove('visible');
-    setTimeout(() => {
-      navOverlay.style.display = 'none';
-    }, 300); // Match CSS transition duration
+    navOverlay.classList.remove('active');
     document.body.style.overflow = '';
   }
 
-  hamburger.addEventListener('click', () => {
+  hamburger.addEventListener('click', function() {
     if (hamburger.classList.contains('active')) {
       closeMobileMenu();
     } else {
@@ -54,32 +48,28 @@
 
   navOverlay.addEventListener('click', closeMobileMenu);
 
-  // Close menu when clicking nav links or CTA buttons inside drawer
-  const drawerLinks = navDrawer.querySelectorAll('.nav__link, .nav__cta');
-  drawerLinks.forEach(link => {
+  var drawerLinks = navDrawer.querySelectorAll('.nav__link, .nav__cta');
+  drawerLinks.forEach(function(link) {
     link.addEventListener('click', closeMobileMenu);
   });
 
   // ============================================================================
   // 3. FAQ Accordion
   // ============================================================================
-  const faqItems = document.querySelectorAll('.faq__item');
+  var faqItems = document.querySelectorAll('.faq__item');
 
-  faqItems.forEach(item => {
-    const question = item.querySelector('.faq__question');
-    const answer = item.querySelector('.faq__answer');
+  faqItems.forEach(function(item) {
+    var question = item.querySelector('.faq__question');
+    var answer = item.querySelector('.faq__answer');
 
-    question.addEventListener('click', () => {
-      const wasActive = item.classList.contains('active');
+    question.addEventListener('click', function() {
+      var wasActive = item.classList.contains('active');
 
-      // Close all items
-      faqItems.forEach(otherItem => {
+      faqItems.forEach(function(otherItem) {
         otherItem.classList.remove('active');
-        const otherAnswer = otherItem.querySelector('.faq__answer');
-        otherAnswer.style.maxHeight = null;
+        otherItem.querySelector('.faq__answer').style.maxHeight = null;
       });
 
-      // If clicked item wasn't already active, open it
       if (!wasActive) {
         item.classList.add('active');
         answer.style.maxHeight = answer.scrollHeight + 'px';
@@ -90,39 +80,37 @@
   // ============================================================================
   // 4. Animated Number Counters
   // ============================================================================
-  const statsSection = document.getElementById('stats');
-  const counters = document.querySelectorAll('.stats__number');
+  var statsSection = document.getElementById('stats');
+  var counters = document.querySelectorAll('.stats__number');
 
-  const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+  var statsObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
       if (entry.isIntersecting) {
-        counters.forEach(counter => {
-          const target = parseInt(counter.getAttribute('data-target'));
-          const suffix = counter.getAttribute('data-suffix');
-          const duration = 2000; // 2000ms
-          const startTime = performance.now();
+        counters.forEach(function(counter) {
+          var target = parseInt(counter.getAttribute('data-target'));
+          var suffix = counter.getAttribute('data-suffix');
+          var duration = 2000;
+          var startTime = performance.now();
 
           function updateCounter(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-
-            // Ease-out cubic: 1 - Math.pow(1 - progress, 3)
-            const easedProgress = 1 - Math.pow(1 - progress, 3);
-            const current = Math.floor(easedProgress * target);
+            var elapsed = currentTime - startTime;
+            var progress = Math.min(elapsed / duration, 1);
+            var easedProgress = 1 - Math.pow(1 - progress, 3);
+            var current = Math.floor(easedProgress * target);
 
             counter.textContent = current + suffix;
 
             if (progress < 1) {
               requestAnimationFrame(updateCounter);
             } else {
-              counter.textContent = target + suffix; // Ensure final value is exact
+              counter.textContent = target + suffix;
             }
           }
 
           requestAnimationFrame(updateCounter);
         });
 
-        statsObserver.disconnect(); // Only trigger once
+        statsObserver.disconnect();
       }
     });
   }, { threshold: 0.3 });
@@ -132,34 +120,38 @@
   }
 
   // ============================================================================
-  // 5. Calendly Lazy Load
+  // 5. CTA Email Gate — collect email then reveal phone number
   // ============================================================================
-  const calendlyEmbed = document.getElementById('calendly-embed');
-  const calendlyUrl = 'YOUR_CALENDLY_URL'; // Placeholder - replace with actual Calendly URL
+  var ctaGate = document.getElementById('cta-email-gate');
+  var ctaPhone = document.getElementById('cta-phone');
+  var ctaForm = document.getElementById('cta-email-form');
 
-  const calendlyObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        // Only load if URL is not the placeholder
-        if (calendlyUrl !== 'YOUR_CALENDLY_URL') {
-          calendlyEmbed.innerHTML = `
-            <iframe
-              src="${calendlyUrl}"
-              width="100%"
-              height="600"
-              frameborder="0"
-              style="border-radius: 16px; background: var(--surface);"
-              title="Book a free call with TimeProfit">
-            </iframe>
-          `;
-        }
-        calendlyObserver.disconnect(); // Only trigger once
-      }
+  if (ctaGate && ctaPhone && ctaForm) {
+    // If user already submitted, show phone immediately
+    if (localStorage.getItem('tp_cta_email')) {
+      ctaGate.style.display = 'none';
+      ctaPhone.style.display = 'block';
+    }
+
+    ctaForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = document.getElementById('cta-email-input').value;
+      if (!email) return;
+
+      // Send email to Make webhook
+      fetch('https://hook.eu2.make.com/98o7pnnz5xm8nicmj5waacka1l8q2zhy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, source: 'cta' })
+      });
+
+      // Remember so returning visitors skip the gate
+      localStorage.setItem('tp_cta_email', email);
+
+      // Reveal phone number
+      ctaGate.style.display = 'none';
+      ctaPhone.style.display = 'block';
     });
-  }, { threshold: 0.1 });
-
-  if (calendlyEmbed) {
-    calendlyObserver.observe(calendlyEmbed);
   }
 
 })();
